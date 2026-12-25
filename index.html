@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mitesh_builds — Websites & AI helpers for small businesses</title>
+<meta name="description" content="Fast, mobile-first websites and small AI assistants for clinics, cafes and local shops. Built by Mitesh, Kalyan.">
+<style>
+:root{
+  --brand:#1d4ed8;
+  --brand-dark:#1e3a8a;
+  --ink:#0f172a;
+  --paper:#f8fafc;
+  --card:#ffffff;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --nav-bg:rgba(255,255,255,.92);
+}
+html[data-theme="dark"]{
+  --ink:#e8edf6;
+  --paper:#0b1220;
+  --card:#121a2b;
+  --muted:#94a3b8;
+  --line:#1e293b;
+  --brand:#60a5fa;
+  --brand-dark:#93c5fd;
+  --nav-bg:rgba(11,18,32,.92);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;transition:background .25s,color .25s;}
+a{color:inherit;}
+nav{position:sticky;top:0;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 6%;z-index:20;flex-wrap:wrap;gap:10px;}
+.logo{font-weight:800;font-size:20px;color:var(--brand-dark);letter-spacing:-.02em;}
+.logo span{display:block;font-size:11px;font-weight:600;color:var(--brand);letter-spacing:.14em;text-transform:uppercase;}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap;align-items:center;}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;opacity:.85;}
+nav a:hover{opacity:1;color:var(--brand);}
+.theme-btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:38px;height:38px;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s;}
+.theme-btn:hover{border-color:var(--brand);transform:translateY(-1px);}
+@keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.hero{padding:78px 6% 70px;background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.09);}
+.hero-inner{max-width:760px;position:relative;z-index:1;}
+.hero h1{font-size:42px;line-height:1.15;margin-bottom:16px;animation:rise .7s ease both;letter-spacing:-.02em;}
+.hero p{max-width:560px;font-size:17px;opacity:.95;margin-bottom:28px;animation:rise .7s ease .12s both;}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;animation:rise .7s ease .24s both;}
+.btn{display:inline-block;background:#fff;color:var(--brand-dark);padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .2s,box-shadow .2s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18);}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);}
+.btn.ghost:hover{background:rgba(255,255,255,.12);}
+section{padding:66px 6%;}
+.wrap{max-width:1040px;margin:0 auto;}
+h2{font-size:30px;margin-bottom:8px;color:var(--brand-dark);letter-spacing:-.02em;}
+.sub{color:var(--muted);margin-bottom:30px;max-width:620px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.10);border-color:var(--brand);}
+.card .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(29,78,216,.10);color:var(--brand);margin-bottom:14px;}
+html[data-theme="dark"] .card .icon{background:rgba(96,165,250,.14);}
+.card h3{font-size:18px;margin-bottom:8px;}
+.card p{font-size:14px;color:var(--muted);}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step;}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;}
+.step .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:800;margin-bottom:12px;}
+.step h3{font-size:17px;margin-bottom:6px;}
+.step p{font-size:14px;color:var(--muted);}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start;}
+.about p{color:var(--muted);margin-bottom:14px;}
+.about strong{color:var(--ink);}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;}
+.facts li{list-style:none;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;color:var(--muted);}
+.facts li:last-child{border-bottom:0;}
+.facts b{color:var(--ink);}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;}
+.contact-card h3{font-size:16px;margin-bottom:6px;}
+.contact-card p{font-size:14px;color:var(--muted);margin-bottom:12px;}
+.btn-small{display:inline-block;padding:9px 18px;background:var(--brand);color:#fff;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;transition:transform .2s,opacity .2s;}
+.btn-small:hover{transform:translateY(-1px);opacity:.92;}
+footer{background:var(--ink);color:#cbd5e1;padding:34px 6%;text-align:center;font-size:13px;}
+html[data-theme="dark"] footer{background:#060b16;}
+footer a{color:#93c5fd;}
+footer .credit{margin-top:10px;font-size:12px;opacity:.8;}
+@media(max-width:760px){
+  .hero h1{font-size:32px;}
+  .about{grid-template-columns:1fr;}
+  nav ul{gap:14px;}
+  section{padding:52px 6%;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">mitesh_builds<span>Websites &amp; AI helpers</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How it works</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">🌙</button></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>A website that brings you customers, not compliments.</h1>
+    <p>I build fast, mobile-first sites and small AI assistants for clinics, cafes and local shops — starting from a working demo, not a mood board.</p>
+    <div class="cta">
+      <a class="btn" href="#services">See what I build</a>
+      <a class="btn ghost" href="mailto:miteshbuilds@gmail.com?subject=Website%20enquiry">Email me</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <h2>What I build</h2>
+    <p class="sub">Four things small businesses actually ask for. Every one of them starts with your real content, not a template full of lorem ipsum.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+        <h3>Website Starter</h3>
+        <p>A complete site for your business: services, photos, timings, map and a WhatsApp button. Live in about a week.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.3-2.3z"/></svg></div>
+        <h3>Website Fix</h3>
+        <p>Already have a site that looks dated or breaks on phones? I rebuild the parts that are costing you customers.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>WhatsApp Assistant</h3>
+        <p>An assistant that answers the same ten questions you answer every day, and takes bookings while you work.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>AI Receptionist</h3>
+        <p>Answers your enquiries with your services, timings and prices — and hands over to you the moment it should.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No jargon, no monthly surprise. Three steps from first message to live site.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>A 15-minute call</h3>
+        <p>What you sell, who calls you, and the three things customers ask before they buy. That becomes the plan.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Demo in 3 days</h3>
+        <p>Real pages with your real content, on a link you can share. You say what to change — no guessing from a wireframe.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Launch and handover</h3>
+        <p>Your domain, your content, your logins. I walk you through editing it yourself so you are never stuck waiting on me.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Who builds it</h2>
+      <p class="sub">One person, direct answers, no agency layers.</p>
+      <p>I'm <strong>Mitesh</strong>, a third-year B.Tech AI &amp; ML student in Kalyan, Maharashtra. I build websites and small AI tools for local businesses — the kind of work that gets a clinic its first online booking or a cafe's menu onto a phone screen.</p>
+      <p>I work in plain HTML and CSS with a little JavaScript where it earns its place: it loads fast on a cheap phone and on a weak connection, which is what most of your customers are actually using.</p>
+      <p>Every project starts with a demo you can click through. If the demo isn't right, you don't pay for anything after it.</p>
+    </div>
+    <ul class="facts">
+      <li><span>📍</span><div><b>Based in</b><br>Kalyan, Maharashtra — remote across India</div></li>
+      <li><span>⚡</span><div><b>Typical build</b><br>5–7 days for a starter site</div></li>
+      <li><span>📱</span><div><b>Built for</b><br>Phones first, then desktop</div></li>
+      <li><span>🤝</span><div><b>Handover</b><br>You own the domain, content and logins</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">Tell me what your business does and what you want the site to do. I reply within a day.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Email</h3>
+        <p>Best for a proper brief or a file to look at.</p>
+        <a class="btn-small" href="mailto:miteshbuilds@gmail.com?subject=Website%20enquiry">miteshbuilds@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <h3>Hire on Fiverr</h3>
+        <p>Prefer a platform with milestones? My gig is here.</p>
+        <a class="btn-small" href="https://www.fiverr.com/mitesh_builds" target="_blank" rel="noopener">fiverr.com/mitesh_builds</a>
+      </div>
+      <div class="contact-card">
+        <h3>Working hours</h3>
+        <p>Monday to Saturday, 10 AM – 8 PM IST. Messages outside that get answered next morning.</p>
+        <p style="margin:0">Kalyan, Maharashtra, India</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 mitesh_builds · Kalyan, Maharashtra · <a href="mailto:miteshbuilds@gmail.com">miteshbuilds@gmail.com</a></p>
+  <p class="credit">Crafted by <b>Miteshkumar Purohit</b> · ApnoAI Web Development Intern, December 2026 · <a href="https://apnoai.com">apnoai.com</a></p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try { saved = localStorage.getItem('mb-theme'); } catch (e) {}
+  if (saved === 'dark') { root.setAttribute('data-theme', 'dark'); }
+  function paint() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  paint();
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (dark) { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', 'dark'); }
+    try { localStorage.setItem('mb-theme', dark ? 'light' : 'dark'); } catch (e) {}
+    paint();
+  });
+})();
+</script>
+
+</body>
+</html>
